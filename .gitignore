@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.vite/
+.env
+.env.*
+!.env.example
+.DS_Store
+__MACOSX/
+*.log
+expense-tracker.html
+playwright-report/
+test-results/
+coverage/
