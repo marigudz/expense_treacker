@@ -34,3 +34,7 @@ drop policy if exists "Users can delete own expenses" on public.expenses;
 create policy "Users can delete own expenses"
   on public.expenses for delete to authenticated
   using ((select auth.uid()) = user_id);
+-- ИДЗ2: ограничение избыточных разрешений пользователей.
+REVOKE TRUNCATE, REFERENCES, TRIGGER
+ON TABLE public.expenses
+FROM authenticated;
