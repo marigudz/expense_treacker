@@ -56,3 +56,31 @@ export function groupByDate(expenses) {
 
   return [...groups.entries()].map(([date, items]) => ({ date, items }));
 }
+
+/** Распределение трат выбранного месяца по категориям, суммы в копейках. */
+export function categoryBreakdown(expenses, categories) {
+  const names = new Map(categories.map(({ id, name }) => [id, name]));
+  const totals = new Map();
+
+  for (const expense of expenses) {
+    const id = expense.categoryId;
+    const existing = totals.get(id);
+    if (existing) {
+      existing.amount += expense.amount;
+    } else {
+      totals.set(id, {
+        id,
+        name: names.get(id) ?? expense.categoryName ?? 'Без категории',
+        amount: expense.amount,
+      });
+    }
+  }
+
+  const total = totalKopecks(expenses);
+  return [...totals.values()]
+    .map((category) => ({
+      ...category,
+      percent: total > 0 ? (category.amount / total) * 100 : 0,
+    }))
+    .sort((a, b) => b.amount - a.amount || a.name.localeCompare(b.name, 'ru'));
+}

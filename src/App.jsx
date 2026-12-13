@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import AuthScreen from './components/AuthScreen.jsx';
 import BudgetSummary from './components/BudgetSummary.jsx';
+import CategoryStats from './components/CategoryStats.jsx';
 import ExpenseForm from './components/ExpenseForm.jsx';
 import ExpenseList from './components/ExpenseList.jsx';
 import MonthSwitcher from './components/MonthSwitcher.jsx';
@@ -176,6 +177,7 @@ function TrackerApp({ session, authError, onSignOut }) {
               onDelete={deleteExpense}
               saving={saving}
             />
+            <CategoryStats expenses={monthExpenses} categories={state.categories} />
           </aside>
         </div>
       )}
